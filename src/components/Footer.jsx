@@ -11,6 +11,11 @@ import { Link } from 'react-router-dom';
    - 稿上信箱是純文字；改成 mailto 連結——「Contact me」旁邊的信箱不能點很怪。
    左右留白也改成對稱、與 header 同一組值，讓兩處的 Ju 對齊同一條垂直線
    （稿上是左 87 右 65，看得出是隨手放的）。 */
+const SOCIAL_LINKS = [
+  { label: 'Substack', href: 'https://piggyju.substack.com' },
+  { label: 'Threads', href: 'https://www.threads.com/@ju_0416' },
+];
+
 export default function Footer() {
   return (
     <footer
@@ -35,6 +40,19 @@ export default function Footer() {
           >
             cindy2004xn@gmail.com
           </a>
+          {/* 知識外部化的出口（2026/12 文案調整 R6）：與 Email 並排，外連開新分頁 */}
+          {SOCIAL_LINKS.map(l => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ju-sans lp-mail"
+              style={{ fontSize: 16, letterSpacing: '0.8px', color: 'var(--ju-text)', textDecoration: 'none', lineHeight: 1.2 }}
+            >
+              {l.label}
+            </a>
+          ))}
         </div>
         <Link to="/" aria-label="回首頁" style={{ display: 'flex', alignItems: 'center', lineHeight: 0, flex: '0 0 auto' }}>
           <img src="/logo.svg" alt="朱千慧" style={{ width: 30, height: 'auto', display: 'block' }} />
