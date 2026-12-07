@@ -75,9 +75,9 @@ function SkillIcon({ name }) {
 }
 
 const AI_SKILLS = [
-  { icon: 'collab', title: '人機協作', desc: '與 AI 進行專案發想、研究、設計，並整理出專案文件。' },
-  { icon: 'shield', title: 'AI 品質管控', desc: '優化資料治理，建立多項審核點，進而建立審核標準。' },
-  { icon: 'flow',   title: 'AI 導入流程', desc: '針對使用頻率高、可標準化、例外狀況多之情境進行導入。' },
+  { icon: 'collab', title: '先定義，再交給 AI', desc: '我負責架構、邏輯與規格，AI 依照已定案的規格精準執行。' },
+  { icon: 'shield', title: '讓 AI 追問，而不是回答', desc: '資料模糊時標記為待確認，並設下人工審核點，降低 AI 產生幻覺的風險。' },
+  { icon: 'flow',   title: '讓 AI 融入流程', desc: '從高頻、可標準化、例外多的情境導入，讓不熟悉 AI 的人也能順暢使用。' },
 ];
 
 /* 專業證書區（Figma 266:269 / 266:279 / 266:274）。
@@ -103,7 +103,7 @@ const COURSES = [
 
 /* 區塊開場列（Figma 266:253/266:256 文法）：英文小標在上、中文大標在下。
    v3.2 的 28×3 accent 短標記與右側次要動作在 Figma 已不存在，一併退場。 */
-function SectionHeader({ zh, en }) {
+function SectionHeader({ zh, en, desc }) {
   return (
     <div style={{ marginBottom: 36 }}>
       {en && (
@@ -114,6 +114,12 @@ function SectionHeader({ zh, en }) {
       <h2 className="ju-sans" style={{ fontSize: 'clamp(26px, 3.6vw, 40px)', fontWeight: 700, margin: 0, lineHeight: 1.3, letterSpacing: '-0.01em', textWrap: 'balance' }}>
         {zh}
       </h2>
+      {/* 區塊說明（選填）：一行點出該區主張 */}
+      {desc && (
+        <p className="ju-sans" style={{ fontSize: 16, lineHeight: 1.8, letterSpacing: '0.8px', color: 'var(--ju-text2)', margin: '12px 0 0' }}>
+          {desc}
+        </p>
+      )}
     </div>
   );
 }
@@ -360,7 +366,7 @@ export default function LandingPage() {
               lineHeight: 1.2,
             }}
           >
-            5 年乙方與多元專案經驗
+            5 年乙方經驗・橫跨多元產業
           </span>
           <h1
             className="ju-sans"
@@ -372,7 +378,7 @@ export default function LandingPage() {
             className="ju-sans"
             style={{ fontSize: 'clamp(20px, 2.22vw, 32px)', fontWeight: 700, margin: 0, lineHeight: 1.2 }}
           >
-            信任，是體驗與記憶的接軌
+            讓技術融入生活，被每個人公平地使用
           </p>
         </div>
 
@@ -396,13 +402,13 @@ export default function LandingPage() {
                 What makes me different
               </h2>
               <p className="ju-sans" style={{ fontSize: 16, lineHeight: 2, letterSpacing: '0.8px', margin: '31px 0 0', color: 'rgba(244, 243, 239, 0.82)' }}>
-                我擅長在繁雜的事物之間，找出底層共通的邏輯。過去面對需求、面對問題，我會不停追問，不輕易讓問題只停在表面，就像不同角色的使用者有不同的需求，看似分開的兩件事，但往更深入的需求的本質，常常會發現，其實是同一個問題，最終指向的也是同一個目標。
+                我擅長在繁雜的事物之間，找出底層共通的邏輯。面對各種需求，我習慣了解問題背後的需求，不讓問題只停留在表面，許多時候，不同角色提出的需求看似彼此獨立，但往本質深挖，往往會發現它們其實源自同一個痛點，最終指向的也是同一個目標。
               </p>
               <p className="ju-sans" style={{ fontSize: 16, lineHeight: 2, letterSpacing: '0.8px', margin: '26px 0 0', color: 'rgba(244, 243, 239, 0.82)' }}>
-                過去要花大量時間整理的資訊，AI 協助我快速釐清雜亂的思緒，我能更聚焦在思考問題的本質，過去那些憑經驗做出的判斷的隱性知識，透過反覆梳理，讓我開始看見那些藏在經驗裡，與沒被說出口的判斷邏輯。
+                這樣的習慣，來自我橫跨金融、公部門、社福與科技等產業，並歷經設計師、PM 與規劃者等不同角色的實戰累積。站在不同位置上，讓我擁有更立體的視角，在規劃設計時不只看見系統本身，更能看見它放進真實情境中如何被使用與運作。
               </p>
               <p className="ju-sans" style={{ fontSize: 16, lineHeight: 2, letterSpacing: '0.8px', margin: '26px 0 0', color: 'rgba(244, 243, 239, 0.82)' }}>
-                AI 把原本被時間掩埋的判斷邏輯，重新還給了我，讓我更專注在找出真正的問題，並驗證解決的方法。
+                而在 AI 逐漸拉大數位落差的當下，我想做的，是為平常不熟悉技術的人搭起橋樑，讓每個人都能順暢、無痛地使用 AI。
               </p>
             </div>
           </div>
@@ -426,7 +432,7 @@ export default function LandingPage() {
         <Glow size={894} align="left" top="var(--ju-section-pad)" />
         <Glow size={1038} align="right" top="65%" />
         <div className="lp-container">
-          <SectionHeader zh="AI 相關應用" en="Working with AI" />
+          <SectionHeader zh="AI 相關應用" en="Working with AI" desc="AI 放大執行，判斷留給自己。" />
           <SkillGrid items={AI_SKILLS} />
           <div style={{ display: 'grid', gap: 'clamp(24px, 4vw, 40px)' }}>
             {AI_WORKS.map(w => <LandingWorkCard key={w.id} work={w} cover={covers[w.id]} />)}
