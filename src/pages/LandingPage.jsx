@@ -75,9 +75,9 @@ function SkillIcon({ name }) {
 }
 
 const AI_SKILLS = [
-  { icon: 'collab', title: '先定義，再交給 AI', desc: '我負責架構、邏輯與規格，AI 依照已定案的規格精準執行。' },
+  { icon: 'collab', title: '先定義，再交給 AI', desc: '我負責架構、邏輯與規格；執行前先請 AI 說明規劃，確認後再依規格精準執行。' },
   { icon: 'shield', title: '讓 AI 追問，而不是回答', desc: '資料模糊時標記為待確認，並設下人工審核點，降低 AI 產生幻覺的風險。' },
-  { icon: 'flow',   title: '讓 AI 融入流程', desc: '從高頻、可標準化、例外多的情境導入，讓不熟悉 AI 的人也能順暢使用。' },
+  { icon: 'flow',   title: '讓 AI 融入流程', desc: '從高頻、規則明確的情境導入，讓不熟悉 AI 的人也能順暢使用。' },
 ];
 
 /* 專業證書區（Figma 266:269 / 266:279 / 266:274）。
